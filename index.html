@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Sembako Shakila Store</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            line-height: 1.6;
+        }
+
+        header {
+            background-image: linear-gradient(rgba(120,145,228,0.8), rgba(120,145,228,0.8)), url("C:/Users/Ary Julianto/Downloads/WhatsApp Image 2025-11-14 at 16.53.47.jpeg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1rem;
+        }
+
+        .produk {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .card h3 {
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+
+        .card button {
+            background-color: #7891e4;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .card button:hover {
+            background-color: #5f77c8;
+        }
+
+        #checkout-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 180px;
+            height: 60px;
+            background: linear-gradient(135deg, #28a745, #34d058);
+            color: white;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        #checkout-btn:hover {
+            transform: scale(1.08) translateY(-3px);
+            box-shadow: 0 10px 18px rgba(0,0,0,0.3);
+            background: linear-gradient(135deg,#23963e,#2fc94f);
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 15px;
+            text-align: right;
+        }
+
+        footer a {
+            color: #4CAF50;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.5rem; }
+            header p { font-size: 0.9rem; }
+            .card h3 { font-size: 0.95rem; }
+            #checkout-btn { width: 160px; font-size: 1rem; }
+        }
+
+        @media (max-width: 480px) {
+            header h1 { font-size: 1.3rem; }
+            header p { font-size: 0.85rem; }
+            .card img { height: 120px; }
+            #checkout-btn { width: 140px; height: 50px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Warung Sembako Shakila</h1>
+    <p>Warung Sembako Terpercaya, Kualitas Terjaga, Harga Tetap Bersahabat</p>
+</header>
+
+<main>
+    <div class="produk">
+
+        <div class="card">
+            <img src="https://down-id.img.susercontent.com/file/fa764a647af3f37313c1470632ebe537" alt="Beras">
+            <h3>Beras</h3>
+            <button onclick="addToCart('Beras')">Checkout</button>
+        </div>
+
+        <div class="card">
+            <img src="https://allofresh.id/blog/wp-content/uploads/2023/08/merek-minyak-goreng-4.jpg" alt="Minyak Goreng">
+            <h3>Minyakita Pouch 1 Liter</h3>
+            <button onclick="addToCart('Minyakita Pouch 1 Liter')">Checkout</button>
+        </div>
+
+        <div class="card">
+            <img src="https://media.suara.com/pictures/970x544/2023/09/02/98506-ilustrasi-semangkuk-gula-pasir-freepikjcomp.jpg" alt="Gula Pasir">
+            <h3>Gula Pasir</h3>
+            <button onclick="addToCart('Gula Pasir')">Checkout</button>
+        </div>
+
+        <div class="card">
+            <img src="https://tse3.mm.bing.net/th/id/OIP._yz-xSjTTKVFiZy0_hQDDgHaHa" alt="Gas LPG 3Kg">
+            <h3>Gas LPG 3Kg</h3>
+            <button onclick="addToCart('Gas LPG 3Kg')">Checkout</button>
+        </div>
+
+        <div class="card">
+            <img src="https://i.pinimg.com/736x/26/2c/0b/262c0b021c5c9f84a661f42b601262b5.jpg" alt="Aqua Galon 19 Liter">
+            <h3>Aqua Galon 19 Liter</h3>
+            <button onclick="addToCart('Aqua Galon 19 Liter')">Checkout</button>
+        </div>
+
+        <div class="card">
+            <img src="https://i.pinimg.com/736x/b5/79/48/b57948da72d97646155f69b2ee62b217.jpg" alt="Air Biru Isi Ulang Galon 19 Liter">
+            <h3>Air Biru Isi Ulang Galon 19 Liter</h3>
+            <button onclick="addToCart('Air Biru Isi Ulang Galon 19 Liter')">Checkout</button>
+        </div>
+
+        <div class="card">
+            <img src="https://plazadayeuhluhur.com/wp-content/uploads/2020/07/airr-1024x920.jpg" alt="RO Air Isi Ulang Galon 19 Liter">
+            <h3>RO Air Isi Ulang Galon 19 Liter</h3>
+            <button onclick="addToCart('RO Air Isi Ulang Galon 19 Liter')">Checkout</button>
+        </div>
+
+        <div class="card">
+            <img src="https://i.pinimg.com/736x/d1/d0/6d/d1d06d6fc1036c03ce2ec14b5e2e5019.jpg" alt="Telur Ayam">
+            <h3>Telur Ayam</h3>
+            <button onclick="addToCart('Telur Ayam')">Checkout</button>
+        </div>
+
+        <div class="card">
+            <img src="https://i.pinimg.com/736x/94/a8/93/94a8934791353fa7f8bf68a53b244fad.jpg" alt="Kopi Kapal Api">
+            <h3>Kapal Api Spesial Mix Sachet</h3>
+            <button onclick="addToCart('Kapal Api Spesial Mix Sachet')">Checkout</button>
+        </div>
+
+        <div class="card">
+            <img src="https://i.pinimg.com/736x/b9/d0/52/b9d052552f34aa89c4b04376ecd9fc6d.jpg" alt="Sunlight Cairan Cuci Piring 230g">
+            <h3>Sunlight Cairan Cuci Piring 230g</h3>
+            <button onclick="addToCart('Sunlight Cairan Cuci Piring 230g')">Checkout</button>
+        </div>
+
+        <div class="card">
+            <img src="https://i.pinimg.com/736x/54/e5/25/54e5252aeaddd61024c218ae65cfa34f.jpg" alt="Indomie Ayam Bawang 69g">
+            <h3>Indomie Ayam Bawang 69g</h3>
+            <button onclick="addToCart('Indomie Ayam Bawang 69g')">Checkout</button>
+        </div>
+
+    </div>
+</main>
+
+<button id="checkout-btn" onclick="checkout()">🛒 Beli Sekarang!</button>
+
+<footer>
+    <p>Pemilik Warung: <a href="https://wa.me/6285693105483" target="_blank">Whatsapp</a></p>
+    <p>&copy; 2025 Warung Sembako Shakila</p>
+</footer>
+
+<script>
+let cart = [];
+
+function addToCart(namaProduk) {
+    cart.push(namaProduk);
+    alert(namaProduk + ' ditambahkan ke keranjang');
+}
+
+function checkout() {
+    if(cart.length === 0) {
+        alert('Keranjang masih kosong!');
+        return;
+    }
+    const nomor = '6285693105483';
+    const daftar = cart.join(', ');
+    const pesan = encodeURIComponent(`Halo, saya ingin membeli: ${daftar}. Apakah stok tersedia?`);
+    window.location.href = `https://wa.me/${nomor}?text=${pesan}`;
+}
+</script>
+
+</body>
+</html>
